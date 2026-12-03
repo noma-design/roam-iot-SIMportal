@@ -1,5 +1,6 @@
 "use client";
 
+import { useEffect, useRef, useState } from "react";
 import { GHOST_BTN, MaskIcon } from "@/components/ui/MaskIcon";
 
 const GHOST_ACTIONS = [
@@ -9,6 +10,8 @@ const GHOST_ACTIONS = [
   { label: "IMEI Lock", icon: "/assets/icon-imei-lock.svg" },
 ] as const;
 
+const ICON_SIZE = 20;
+
 export function ManageSimCard() {
   return (
     <section className="card py-6">
@@ -16,14 +19,7 @@ export function ManageSimCard() {
       <div className="flex flex-col gap-3">
         <div className="grid grid-cols-2 gap-2 border-b border-[#d7d7d7] pb-3">
           {GHOST_ACTIONS.map((action) => (
-            <button
-              key={action.label}
-              type="button"
-              className={`${GHOST_BTN} w-full min-w-0 !gap-1.5 !px-2 !text-[13px] whitespace-nowrap`}
-            >
-              <span className="shrink-0 whitespace-nowrap">{action.label}</span>
-              <MaskIcon src={action.icon} size={16} />
-            </button>
+            <GhostActionButton key={action.label} label={action.label} icon={action.icon} />
           ))}
         </div>
 
@@ -53,5 +49,46 @@ export function ManageSimCard() {
         </div>
       </div>
     </section>
+  );
+}
+
+function GhostActionButton({ label, icon }: { label: string; icon: string }) {
+  const btnRef = useRef<HTMLButtonElement>(null);
+  const labelRef = useRef<HTMLSpanElement>(null);
+  const [showIcon, setShowIcon] = useState(true);
+
+  useEffect(() => {
+    const btn = btnRef.current;
+    if (!btn) return;
+
+    function measure() {
+      const el = btnRef.current;
+      const labelEl = labelRef.current;
+      if (!el || !labelEl) return;
+
+      const style = getComputedStyle(el);
+      const padX = parseFloat(style.paddingLeft) + parseFloat(style.paddingRight);
+      const gap = parseFloat(style.columnGap || style.gap) || 8;
+      const needed = padX + labelEl.scrollWidth + gap + ICON_SIZE;
+      setShowIcon(el.clientWidth + 0.5 >= needed);
+    }
+
+    measure();
+    const ro = new ResizeObserver(measure);
+    ro.observe(btn);
+    return () => ro.disconnect();
+  }, [label]);
+
+  return (
+    <button
+      ref={btnRef}
+      type="button"
+      className={`${GHOST_BTN} w-full min-w-0 overflow-hidden whitespace-nowrap`}
+    >
+      <span ref={labelRef} className="shrink-0 whitespace-nowrap">
+        {label}
+      </span>
+      {showIcon ? <MaskIcon src={icon} size={ICON_SIZE} /> : null}
+    </button>
   );
 }

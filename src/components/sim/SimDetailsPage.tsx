@@ -19,17 +19,19 @@ export function SimDetailsPage({ iccid }: { iccid: string }) {
         ]}
       />
       <SimHero iccid={iccid} />
-      <UsageSummary />
-      <div className="grid w-full grid-cols-1 items-stretch gap-6 min-[1200px]:grid-cols-[minmax(320px,0.42fr)_1fr]">
-        <div className="flex flex-col gap-6 min-[1200px]:h-full">
-          <ManageSimCard />
-          <MonthlyUsageMonitor sentinelHref={`/sims/${iccid}/sentinel`} />
-          <SimAttributes className="min-[1200px]:flex-1" />
-        </div>
-        <div className="flex flex-col gap-6 min-[1200px]:h-full">
-          <UsageTrend />
-          <PlanProducts />
-          <ProvisioningHistory className="min-[1200px]:flex-1" />
+      <div className="w-full">
+        <UsageSummary />
+        <div className="grid w-full grid-cols-1 items-stretch gap-6 min-[1200px]:grid-cols-[minmax(320px,0.42fr)_1fr]">
+          <div className="flex min-w-0 flex-col gap-6 min-[1200px]:h-full">
+            <ManageSimCard />
+            <MonthlyUsageMonitor sentinelHref={`/sims/${iccid}/sentinel`} />
+            <SimAttributes className="min-[1200px]:flex-1" />
+          </div>
+          <div className="flex min-w-0 flex-col gap-6 min-[1200px]:h-full">
+            <UsageTrend />
+            <PlanProducts />
+            <ProvisioningHistory className="min-[1200px]:flex-1" />
+          </div>
         </div>
       </div>
     </PortalShell>
