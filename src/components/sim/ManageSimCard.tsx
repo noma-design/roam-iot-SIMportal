@@ -16,8 +16,8 @@ export function ManageSimCard() {
       <div className="flex flex-col gap-3">
         <div className="grid grid-cols-2 gap-2 border-b border-[#d7d7d7] pb-3">
           {GHOST_ACTIONS.map((action) => (
-            <button key={action.label} type="button" className={GHOST_BTN}>
-              <span>{action.label}</span>
+            <button key={action.label} type="button" className={`${GHOST_BTN} whitespace-nowrap`}>
+              <span className="whitespace-nowrap">{action.label}</span>
               <MaskIcon src={action.icon} />
             </button>
           ))}
