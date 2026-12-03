@@ -20,7 +20,7 @@ export function SimDetailsPage({ iccid }: { iccid: string }) {
       />
       <SimHero iccid={iccid} />
       <UsageSummary />
-      <div className="grid grid-cols-1 items-stretch gap-6 min-[1200px]:grid-cols-[minmax(280px,424px)_1fr]">
+      <div className="grid w-full grid-cols-1 items-stretch gap-6 min-[1200px]:grid-cols-[minmax(320px,0.42fr)_1fr]">
         <div className="flex flex-col gap-6 min-[1200px]:h-full">
           <ManageSimCard />
           <MonthlyUsageMonitor sentinelHref={`/sims/${iccid}/sentinel`} />

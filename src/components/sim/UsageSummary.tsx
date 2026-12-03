@@ -60,12 +60,12 @@ export function UsageSummary() {
       </div>
       <div
         ref={tipsRef}
-        className="grid grid-cols-2 gap-4 min-[768px]:grid-cols-4"
+        className="grid w-full grid-cols-2 gap-4 min-[768px]:grid-cols-4"
       >
         {METRICS.map((metric) => {
           const showTip = openTip === metric.label;
           return (
-            <article key={metric.label} className="card flex flex-col gap-2">
+            <article key={metric.label} className="card flex w-full min-w-0 flex-col gap-2">
               <div className="relative flex items-center gap-2">
                 <span className="text-xs text-[#666]">{metric.label}</span>
                 <button
