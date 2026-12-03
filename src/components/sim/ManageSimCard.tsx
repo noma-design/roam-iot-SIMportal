@@ -1,12 +1,12 @@
 "use client";
 
-import { GHOST_BTN, MaskIcon } from "@/components/ui/MaskIcon";
+import { GHOST_BTN } from "@/components/ui/MaskIcon";
 
 const GHOST_ACTIONS = [
-  { label: "Send SMS", icon: "/assets/icon-sms.svg" },
-  { label: "Re-register", icon: "/assets/icon-reregister.svg" },
-  { label: "Edit Metadata", icon: "/assets/icon-pencil-ghost.svg" },
-  { label: "IMEI Lock", icon: "/assets/icon-imei-lock.svg" },
+  { label: "Send SMS" },
+  { label: "Re-register" },
+  { label: "Edit Metadata" },
+  { label: "IMEI Lock" },
 ] as const;
 
 export function ManageSimCard() {
@@ -19,10 +19,9 @@ export function ManageSimCard() {
             <button
               key={action.label}
               type="button"
-              className={`${GHOST_BTN} w-full min-w-0 !gap-1.5 !px-2 !text-[12px] whitespace-nowrap`}
+              className={`${GHOST_BTN} w-full whitespace-nowrap`}
             >
-              <span className="shrink-0 whitespace-nowrap">{action.label}</span>
-              <MaskIcon src={action.icon} size={18} />
+              <span className="whitespace-nowrap">{action.label}</span>
             </button>
           ))}
         </div>
