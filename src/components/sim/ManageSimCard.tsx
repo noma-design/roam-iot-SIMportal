@@ -29,25 +29,15 @@ export function ManageSimCard() {
         <div className="grid grid-cols-2 gap-2">
           <button
             type="button"
-            className="inline-flex h-[44px] items-center justify-center gap-2 rounded-md border border-[#f8ac59] bg-[#f8ac59] px-5 text-[15px] font-medium text-white shadow-[0_2px_6px_rgba(0,0,0,0.1)] transition-colors hover:brightness-95 active:brightness-90"
+            className="inline-flex h-[44px] items-center justify-center rounded-md border border-[#f8ac59] bg-[#f8ac59] px-5 text-[15px] font-medium text-white shadow-[0_2px_6px_rgba(0,0,0,0.1)] transition-colors hover:brightness-95 active:brightness-90"
           >
             Suspend
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src="/assets/pause-white.svg" alt="" width={20} height={20} className="size-5" />
           </button>
           <button
             type="button"
-            className="inline-flex h-[44px] items-center justify-center gap-2 rounded-md border border-[#dc2626] bg-[#dc2626] px-5 text-[15px] font-medium text-white shadow-[0_2px_6px_rgba(0,0,0,0.1)] transition-colors hover:brightness-95 active:brightness-90"
+            className="inline-flex h-[44px] items-center justify-center rounded-md border border-[#dc2626] bg-[#dc2626] px-5 text-[15px] font-medium text-white shadow-[0_2px_6px_rgba(0,0,0,0.1)] transition-colors hover:brightness-95 active:brightness-90"
           >
             Terminate
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img
-              src="/assets/terminate-white.svg"
-              alt=""
-              width={20}
-              height={20}
-              className="size-5"
-            />
           </button>
         </div>
       </div>
